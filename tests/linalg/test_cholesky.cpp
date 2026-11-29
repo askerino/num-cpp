@@ -92,7 +92,7 @@ TEST(CholeskyDecompose, SupportsFloat) {
                 num::test::float_tolerance);
 }
 
-TEST(CholeskyDeterminant, Computes) {
+TEST(CholeskyDeterminant, ComputesKnownDeterminant) {
     const auto decomposition = num::linalg::cholesky_decompose(spd_matrix()).value();
 
     EXPECT_DOUBLE_EQ(num::linalg::cholesky_determinant(decomposition), 36.0);
@@ -105,7 +105,7 @@ TEST(CholeskyDeterminant, SupportsFloat) {
     EXPECT_NEAR(num::linalg::cholesky_determinant(decomposition), 8.0F, num::test::float_tolerance);
 }
 
-TEST(CholeskySolve, Solves) {
+TEST(CholeskySolve, SolvesKnownSystem) {
     const auto matrix = spd_matrix();
     const num::Vector<double> rhs{-20.0, -43.0, 192.0};
     const auto decomposition = num::linalg::cholesky_decompose(matrix).value();
@@ -152,7 +152,7 @@ TEST(CholeskySolve, SupportsFloat) {
     EXPECT_NEAR(solution[1], 1.0F, num::test::float_tolerance);
 }
 
-TEST(CholeskyInverse, Computes) {
+TEST(CholeskyInverse, SatisfiesATimesInverseEqualsIdentity) {
     const auto matrix = spd_matrix();
     const auto inverse =
         num::linalg::cholesky_inverse(num::linalg::cholesky_decompose(matrix).value());

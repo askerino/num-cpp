@@ -55,7 +55,7 @@ TEST(VectorAccess, AccessesElements) {
     EXPECT_DOUBLE_EQ(const_vector.at(0), 1.0);
 }
 
-TEST(VectorAccess, SupportsContainer) {
+TEST(VectorAccess, ProvidesContainerInterface) {
     num::Vector<double> vector{1.0, 2.0, 3.0};
     const num::Vector<double>& const_vector = vector;
 
@@ -159,19 +159,19 @@ TEST(VectorNorms, ComputesNorms) {
     EXPECT_DOUBLE_EQ(vector.norm_infinity(), 4.0);
 }
 
-TEST(VectorNorms, ComputesEmptyNorms) {
-    const num::Vector<double> empty;
-
-    EXPECT_DOUBLE_EQ(empty.norm_l1(), 0.0);
-    EXPECT_DOUBLE_EQ(empty.norm_l2(), 0.0);
-    EXPECT_DOUBLE_EQ(empty.norm_infinity(), 0.0);
-}
-
 TEST(VectorNorms, PropagatesNaN) {
     const double nan = std::numeric_limits<double>::quiet_NaN();
 
     EXPECT_TRUE(std::isnan(num::Vector<double>{nan, 1.0}.norm_infinity()));
     EXPECT_TRUE(std::isnan(num::Vector<double>{1.0, nan}.norm_infinity()));
+}
+
+TEST(VectorNorms, HandlesEmptyVector) {
+    const num::Vector<double> empty;
+
+    EXPECT_DOUBLE_EQ(empty.norm_l1(), 0.0);
+    EXPECT_DOUBLE_EQ(empty.norm_l2(), 0.0);
+    EXPECT_DOUBLE_EQ(empty.norm_infinity(), 0.0);
 }
 
 TEST(VectorNorms, HandlesExtremeScales) {

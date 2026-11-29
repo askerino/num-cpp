@@ -89,7 +89,7 @@ TEST(LuDecompose, SupportsFloat) {
     EXPECT_NEAR(decomposition.upper(1, 1), 1.0F, num::test::float_tolerance);
 }
 
-TEST(LuDeterminant, Computes) {
+TEST(LuDeterminant, ComputesKnownDeterminants) {
     const num::Matrix<double> no_swap{{2.0, 1.0}, {0.0, 3.0}};
     const num::Matrix<double> one_swap{{0.0, 1.0}, {1.0, 0.0}};
     const auto no_swap_decomposition = num::linalg::lu_decompose(no_swap).value();
@@ -106,7 +106,7 @@ TEST(LuDeterminant, SupportsFloat) {
     EXPECT_NEAR(num::linalg::lu_determinant(decomposition), -6.0F, num::test::float_tolerance);
 }
 
-TEST(LuSolve, Solves) {
+TEST(LuSolve, SolvesKnownSystem) {
     const num::Matrix<double> matrix{{3.0, 2.0, -1.0}, {2.0, -2.0, 4.0}, {-1.0, 0.5, -1.0}};
     const num::Vector<double> rhs{1.0, -2.0, 0.0};
     const auto decomposition = num::linalg::lu_decompose(matrix).value();
@@ -143,7 +143,7 @@ TEST(LuSolve, SupportsFloat) {
     EXPECT_NEAR(solution[1], 2.0F, num::test::float_tolerance);
 }
 
-TEST(LuInverse, Computes) {
+TEST(LuInverse, SatisfiesATimesInverseEqualsIdentity) {
     const num::Matrix<double> matrix{{0.0, 2.0}, {1.0, 3.0}};
     const auto decomposition = num::linalg::lu_decompose(matrix).value();
     const auto inverse = num::linalg::lu_inverse(decomposition);
