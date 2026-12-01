@@ -69,7 +69,7 @@ TEST(SvdDecompose, PairsRightSingularVectorSignWithLeft) {
     expect_reconstruction(matrix, decomposition);
 }
 
-TEST(SvdDecompose, PairsRightSingularVectorSignWithLeftForWideMatrix) {
+TEST(SvdDecompose, PairsRightSingularVectorSignWithLeftForWideMatrices) {
     const num::Matrix<double> matrix{{3.0, 0.0, 0.0}, {0.0, -2.0, 0.0}};
     const auto decomposition = num::linalg::svd_decompose(matrix).value();
 
@@ -227,7 +227,7 @@ TEST(SvdDecompose, SupportsFloat) {
     EXPECT_NEAR(decomposition.s[1], 2.0F, num::test::float_tolerance);
 }
 
-TEST(SvdRank, CountsSingularValues) {
+TEST(SvdRank, ComputesKnownRanks) {
     const num::Matrix<double> full_rank{{2.0, 0.0}, {0.0, 3.0}};
     const auto full_rank_decomposition = num::linalg::svd_decompose(full_rank).value();
 
@@ -329,7 +329,7 @@ TEST(SvdLeastSquares, SupportsFloat) {
     EXPECT_NEAR(solution[1], 3.0F, num::test::float_tolerance);
 }
 
-TEST(SvdPseudoInverse, Computes) {
+TEST(SvdPseudoInverse, ComputesKnownPseudoInverse) {
     const num::Matrix<double> matrix{{4.0, 7.0}, {2.0, 6.0}};
     const auto decomposition = num::linalg::svd_decompose(matrix).value();
 
@@ -387,7 +387,7 @@ TEST(SvdPseudoInverse, SupportsFloat) {
     EXPECT_NEAR(inverse(1, 1), 1.0F / 3.0F, num::test::float_tolerance);
 }
 
-TEST(SvdConditionNumber, Computes) {
+TEST(SvdConditionNumber, ComputesKnownConditionNumber) {
     const num::Matrix<double> matrix{{4.0, 0.0}, {0.0, 2.0}};
     const auto decomposition = num::linalg::svd_decompose(matrix).value();
 

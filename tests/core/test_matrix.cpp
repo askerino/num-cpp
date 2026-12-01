@@ -130,7 +130,7 @@ TEST(MatrixAccess, ExtractsRowsAndColumns) {
     EXPECT_DOUBLE_EQ(single.column(0)[0], 7.0);
 }
 
-TEST(MatrixAccess, SupportsContainer) {
+TEST(MatrixAccess, ProvidesContainerInterface) {
     num::Matrix<double> matrix{{1.0, 2.0}, {3.0, 4.0}};
     const num::Matrix<double>& const_matrix = matrix;
 
@@ -286,16 +286,6 @@ TEST(MatrixNorms, ComputesNorms) {
     EXPECT_NEAR(matrix.norm_frobenius(), std::sqrt(91.0), num::test::tolerance);
 }
 
-TEST(MatrixNorms, ComputesEmptyNorms) {
-    const num::Matrix<double> empty;
-    const num::Matrix<double> no_rows(0, 3);
-    const num::Matrix<double> no_columns(3, 0);
-
-    EXPECT_DOUBLE_EQ(empty.norm_l1(), 0.0);
-    EXPECT_DOUBLE_EQ(no_rows.norm_infinity(), 0.0);
-    EXPECT_DOUBLE_EQ(no_columns.norm_frobenius(), 0.0);
-}
-
 TEST(MatrixNorms, PropagatesNaN) {
     const double nan = std::numeric_limits<double>::quiet_NaN();
     const num::Matrix<double> nan_first{{nan, 1.0}, {1.0, 1.0}};
@@ -305,6 +295,16 @@ TEST(MatrixNorms, PropagatesNaN) {
     EXPECT_TRUE(std::isnan(nan_last.norm_l1()));
     EXPECT_TRUE(std::isnan(nan_first.norm_infinity()));
     EXPECT_TRUE(std::isnan(nan_last.norm_infinity()));
+}
+
+TEST(MatrixNorms, HandlesEmptyMatrix) {
+    const num::Matrix<double> empty;
+    const num::Matrix<double> no_rows(0, 3);
+    const num::Matrix<double> no_columns(3, 0);
+
+    EXPECT_DOUBLE_EQ(empty.norm_l1(), 0.0);
+    EXPECT_DOUBLE_EQ(no_rows.norm_infinity(), 0.0);
+    EXPECT_DOUBLE_EQ(no_columns.norm_frobenius(), 0.0);
 }
 
 TEST(MatrixNorms, HandlesExtremeScales) {
