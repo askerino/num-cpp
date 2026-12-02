@@ -147,7 +147,7 @@ TEST(QrLeastSquares, SolvesSquareSystem) {
     const auto matrix = square_matrix();
     const num::Vector<double> rhs{8.0, 6.0, 5.0};
     const auto decomposition = num::linalg::qr_decompose(matrix).value();
-    const auto solution = num::linalg::qr_least_squares(decomposition, rhs).value();
+    const auto solution = num::linalg::qr_least_squares(decomposition, rhs);
 
     num::test::expect_vector_near(solution, num::Vector<double>{2.6, 1.8, -1.0});
 }
@@ -156,7 +156,7 @@ TEST(QrLeastSquares, SolvesOverdeterminedSystem) {
     const auto matrix = tall_matrix();
     const num::Vector<double> rhs{1.0, 2.0, 2.0};
     const auto decomposition = num::linalg::qr_decompose(matrix).value();
-    const auto solution = num::linalg::qr_least_squares(decomposition, rhs).value();
+    const auto solution = num::linalg::qr_least_squares(decomposition, rhs);
 
     num::test::expect_vector_near(solution, num::Vector<double>{7.0 / 6.0, 0.5});
 }
@@ -166,7 +166,7 @@ TEST(QrLeastSquares, SolvesIllConditionedSystem) {
     const num::Vector<double> ones{1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
     const auto rhs = matrix * ones;
     const auto decomposition = num::linalg::qr_decompose(matrix).value();
-    const auto solution = num::linalg::qr_least_squares(decomposition, rhs).value();
+    const auto solution = num::linalg::qr_least_squares(decomposition, rhs);
 
     num::test::expect_vector_near(solution, ones, 1e-8);
 }
@@ -175,9 +175,9 @@ TEST(QrLeastSquares, MatchesLuSolve) {
     const auto matrix = square_matrix();
     const num::Vector<double> rhs{8.0, 6.0, 5.0};
     const auto qr_decomposition = num::linalg::qr_decompose(matrix).value();
-    const auto qr_solution = num::linalg::qr_least_squares(qr_decomposition, rhs).value();
+    const auto qr_solution = num::linalg::qr_least_squares(qr_decomposition, rhs);
     const auto lu_decomposition = num::linalg::lu_decompose(matrix).value();
-    const auto lu_solution = num::linalg::lu_solve(lu_decomposition, rhs).value();
+    const auto lu_solution = num::linalg::lu_solve(lu_decomposition, rhs);
 
     num::test::expect_vector_near(qr_solution, lu_solution);
 }
@@ -186,20 +186,11 @@ TEST(QrLeastSquares, SatisfiesNormalEquations) {
     const auto matrix = tall_matrix();
     const num::Vector<double> rhs{1.0, 2.0, 2.0};
     const auto decomposition = num::linalg::qr_decompose(matrix).value();
-    const auto solution = num::linalg::qr_least_squares(decomposition, rhs).value();
+    const auto solution = num::linalg::qr_least_squares(decomposition, rhs);
     const auto residual = matrix * solution - rhs;
     const auto normal_residual = matrix.transpose() * residual;
 
     num::test::expect_vector_near(normal_residual, num::Vector<double>{0.0, 0.0});
-}
-
-TEST(QrLeastSquares, ReportsNonFiniteInput) {
-    const auto decomposition = num::linalg::qr_decompose(tall_matrix()).value();
-    const num::Vector<double> rhs{1.0, std::numeric_limits<double>::quiet_NaN(), 2.0};
-    const auto solution = num::linalg::qr_least_squares(decomposition, rhs);
-
-    ASSERT_FALSE(solution.has_value());
-    EXPECT_EQ(solution.error(), num::Error::non_finite_input);
 }
 
 TEST(QrLeastSquares, ThrowsOnDimensionMismatch) {
@@ -214,7 +205,7 @@ TEST(QrLeastSquares, SupportsFloat) {
     const num::Matrix<float> matrix{{1.0F, 0.0F}, {1.0F, 1.0F}, {1.0F, 2.0F}};
     const num::Vector<float> rhs{1.0F, 2.0F, 4.0F};
     const auto decomposition = num::linalg::qr_decompose(matrix).value();
-    const auto solution = num::linalg::qr_least_squares(decomposition, rhs).value();
+    const auto solution = num::linalg::qr_least_squares(decomposition, rhs);
 
     EXPECT_NEAR(solution[0], 5.0F / 6.0F, num::test::float_tolerance);
     EXPECT_NEAR(solution[1], 1.5F, num::test::float_tolerance);

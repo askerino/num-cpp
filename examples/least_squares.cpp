@@ -22,12 +22,7 @@ int main() {
         return 1;
     }
 
-    const auto solution = num::linalg::qr_least_squares(*decomposition, b);
-    if (!solution) {
-        std::println(stderr, "error: {}", num::error_message(solution.error()));
-        return 1;
-    }
-    const auto& coefficients = *solution;
+    const auto coefficients = num::linalg::qr_least_squares(*decomposition, b);
 
     const auto residual = (a * coefficients - b).norm_l2();
 

@@ -109,16 +109,10 @@ template <std::floating_point T>
     return result;
 }
 
-/// @return The solution, or an error if @p rhs contains a non-finite value.
 /// @throws std::invalid_argument If @p rhs has an incompatible size.
 template <std::floating_point T>
-[[nodiscard]] std::expected<Vector<T>, Error> lu_solve(const LuDecomposition<T>& decomposition,
-                                                       const Vector<T>& rhs) {
+[[nodiscard]] Vector<T> lu_solve(const LuDecomposition<T>& decomposition, const Vector<T>& rhs) {
     detail::require_rhs_size(decomposition.lower.rows(), rhs);
-    if (!detail::all_finite(rhs)) {
-        return std::unexpected(Error::non_finite_input);
-    }
-
     return detail::lu::solve_with_decomposition(decomposition, rhs);
 }
 

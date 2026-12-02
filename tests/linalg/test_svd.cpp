@@ -257,7 +257,7 @@ TEST(SvdLeastSquares, SolvesOverdeterminedSystem) {
     const num::Vector<double> rhs{1.0, 2.0, 4.0};
     const auto decomposition = num::linalg::svd_decompose(matrix).value();
 
-    const auto solution = num::linalg::svd_least_squares(decomposition, rhs).value();
+    const auto solution = num::linalg::svd_least_squares(decomposition, rhs);
     num::test::expect_vector_near(solution, num::Vector<double>{5.0 / 6.0, 1.5});
 }
 
@@ -266,7 +266,7 @@ TEST(SvdLeastSquares, SolvesUnderdeterminedSystem) {
     const num::Vector<double> rhs{2.0};
     const auto decomposition = num::linalg::svd_decompose(matrix).value();
 
-    const auto solution = num::linalg::svd_least_squares(decomposition, rhs).value();
+    const auto solution = num::linalg::svd_least_squares(decomposition, rhs);
     num::test::expect_vector_near(solution, num::Vector<double>{1.0, 1.0});
 }
 
@@ -275,7 +275,7 @@ TEST(SvdLeastSquares, SolvesRankDeficientSystem) {
     const num::Vector<double> rhs{2.0, 2.0};
     const auto decomposition = num::linalg::svd_decompose(matrix).value();
 
-    const auto solution = num::linalg::svd_least_squares(decomposition, rhs).value();
+    const auto solution = num::linalg::svd_least_squares(decomposition, rhs);
     num::test::expect_vector_near(solution, num::Vector<double>{1.0, 1.0});
 }
 
@@ -284,7 +284,7 @@ TEST(SvdLeastSquares, SolvesInconsistentRankDeficientSystem) {
     const num::Vector<double> rhs{1.0, 2.0};
     const auto decomposition = num::linalg::svd_decompose(matrix).value();
 
-    const auto solution = num::linalg::svd_least_squares(decomposition, rhs).value();
+    const auto solution = num::linalg::svd_least_squares(decomposition, rhs);
     num::test::expect_vector_near(solution, num::Vector<double>{1.0, 0.0});
 }
 
@@ -293,21 +293,11 @@ TEST(SvdLeastSquares, MatchesQrLeastSquares) {
     const num::Vector<double> rhs{1.0, -2.0, 3.0};
 
     const auto qr_solution =
-        num::linalg::qr_least_squares(num::linalg::qr_decompose(matrix).value(), rhs).value();
+        num::linalg::qr_least_squares(num::linalg::qr_decompose(matrix).value(), rhs);
     const auto svd_solution =
-        num::linalg::svd_least_squares(num::linalg::svd_decompose(matrix).value(), rhs).value();
+        num::linalg::svd_least_squares(num::linalg::svd_decompose(matrix).value(), rhs);
 
     num::test::expect_vector_near(svd_solution, qr_solution);
-}
-
-TEST(SvdLeastSquares, ReportsNonFiniteInput) {
-    const num::Matrix<double> matrix{{1.0, 0.0}, {0.0, 1.0}};
-    const auto decomposition = num::linalg::svd_decompose(matrix).value();
-    const num::Vector<double> rhs{1.0, std::numeric_limits<double>::quiet_NaN()};
-
-    const auto solution = num::linalg::svd_least_squares(decomposition, rhs);
-    ASSERT_FALSE(solution.has_value());
-    EXPECT_EQ(solution.error(), num::Error::non_finite_input);
 }
 
 TEST(SvdLeastSquares, ThrowsOnDimensionMismatch) {
@@ -324,7 +314,7 @@ TEST(SvdLeastSquares, SupportsFloat) {
     const num::Vector<float> rhs{4.0F, 9.0F};
     const auto decomposition = num::linalg::svd_decompose(matrix).value();
 
-    const auto solution = num::linalg::svd_least_squares(decomposition, rhs).value();
+    const auto solution = num::linalg::svd_least_squares(decomposition, rhs);
     EXPECT_NEAR(solution[0], 2.0F, num::test::float_tolerance);
     EXPECT_NEAR(solution[1], 3.0F, num::test::float_tolerance);
 }

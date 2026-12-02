@@ -110,18 +110,9 @@ TEST(LuSolve, SolvesKnownSystem) {
     const num::Matrix<double> matrix{{3.0, 2.0, -1.0}, {2.0, -2.0, 4.0}, {-1.0, 0.5, -1.0}};
     const num::Vector<double> rhs{1.0, -2.0, 0.0};
     const auto decomposition = num::linalg::lu_decompose(matrix).value();
-    const auto solution = num::linalg::lu_solve(decomposition, rhs).value();
+    const auto solution = num::linalg::lu_solve(decomposition, rhs);
 
     num::test::expect_vector_near(solution, num::Vector<double>{1.0, -2.0, -2.0});
-}
-
-TEST(LuSolve, ReportsNonFiniteInput) {
-    const auto decomposition = num::linalg::lu_decompose(num::Matrix<double>::identity(2)).value();
-    const num::Vector<double> non_finite_rhs{1.0, std::numeric_limits<double>::quiet_NaN()};
-    const auto solution = num::linalg::lu_solve(decomposition, non_finite_rhs);
-
-    ASSERT_FALSE(solution.has_value());
-    EXPECT_EQ(solution.error(), num::Error::non_finite_input);
 }
 
 TEST(LuSolve, ThrowsOnDimensionMismatch) {
@@ -137,7 +128,7 @@ TEST(LuSolve, SupportsFloat) {
     const num::Matrix<float> matrix{{4.0F, 3.0F}, {6.0F, 3.0F}};
     const num::Vector<float> rhs{10.0F, 12.0F};
     const auto decomposition = num::linalg::lu_decompose(matrix).value();
-    const auto solution = num::linalg::lu_solve(decomposition, rhs).value();
+    const auto solution = num::linalg::lu_solve(decomposition, rhs);
 
     EXPECT_NEAR(solution[0], 1.0F, num::test::float_tolerance);
     EXPECT_NEAR(solution[1], 2.0F, num::test::float_tolerance);

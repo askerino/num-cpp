@@ -109,7 +109,7 @@ TEST(CholeskySolve, SolvesKnownSystem) {
     const auto matrix = spd_matrix();
     const num::Vector<double> rhs{-20.0, -43.0, 192.0};
     const auto decomposition = num::linalg::cholesky_decompose(matrix).value();
-    const auto solution = num::linalg::cholesky_solve(decomposition, rhs).value();
+    const auto solution = num::linalg::cholesky_solve(decomposition, rhs);
 
     num::test::expect_vector_near(solution, num::Vector<double>{1.0, 2.0, 3.0});
 }
@@ -118,20 +118,11 @@ TEST(CholeskySolve, MatchesLuSolve) {
     const auto matrix = spd_matrix();
     const num::Vector<double> rhs{-20.0, -43.0, 192.0};
     const auto cholesky_decomposition = num::linalg::cholesky_decompose(matrix).value();
-    const auto cholesky_solution = num::linalg::cholesky_solve(cholesky_decomposition, rhs).value();
+    const auto cholesky_solution = num::linalg::cholesky_solve(cholesky_decomposition, rhs);
     const auto lu_decomposition = num::linalg::lu_decompose(matrix).value();
-    const auto lu_solution = num::linalg::lu_solve(lu_decomposition, rhs).value();
+    const auto lu_solution = num::linalg::lu_solve(lu_decomposition, rhs);
 
     num::test::expect_vector_near(cholesky_solution, lu_solution);
-}
-
-TEST(CholeskySolve, ReportsNonFiniteInput) {
-    const auto decomposition = num::linalg::cholesky_decompose(spd_matrix()).value();
-    const num::Vector<double> non_finite_rhs{1.0, std::numeric_limits<double>::quiet_NaN(), 0.0};
-    const auto solution = num::linalg::cholesky_solve(decomposition, non_finite_rhs);
-
-    ASSERT_FALSE(solution.has_value());
-    EXPECT_EQ(solution.error(), num::Error::non_finite_input);
 }
 
 TEST(CholeskySolve, ThrowsOnDimensionMismatch) {
@@ -146,7 +137,7 @@ TEST(CholeskySolve, SupportsFloat) {
     const num::Matrix<float> matrix{{4.0F, 2.0F}, {2.0F, 3.0F}};
     const num::Vector<float> rhs{6.0F, 5.0F};
     const auto decomposition = num::linalg::cholesky_decompose(matrix).value();
-    const auto solution = num::linalg::cholesky_solve(decomposition, rhs).value();
+    const auto solution = num::linalg::cholesky_solve(decomposition, rhs);
 
     EXPECT_NEAR(solution[0], 1.0F, num::test::float_tolerance);
     EXPECT_NEAR(solution[1], 1.0F, num::test::float_tolerance);

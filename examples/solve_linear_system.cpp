@@ -21,12 +21,7 @@ int main() {
         std::println(stderr, "error: {}", num::error_message(decomposition.error()));
         return 1;
     }
-    const auto solution = num::linalg::lu_solve(*decomposition, b);
-    if (!solution) {
-        std::println(stderr, "error: {}", num::error_message(solution.error()));
-        return 1;
-    }
-    const auto& x = *solution;
+    const auto x = num::linalg::lu_solve(*decomposition, b);
 
     const auto residual = ((a * x) - b).norm_l2();
 

@@ -92,14 +92,14 @@ C++と数値計算の基礎を学ぶために作っています。実際の開�
 - 正しい入力でも発生し得る数値計算上のエラーは `std::expected<T, num::Error>` で返す
 - `num::Error` のエラーメッセージは `num::error_message` で取得する
 
-| `num::Error`            | 原因                     |
-| ----------------------- | ------------------------ |
-| `non_finite_input`      | 入力にNaNまたはInfを含む |
-| `singular_matrix`       | 特異行列                 |
-| `non_positive_definite` | 非正定値行列             |
-| `rank_deficient`        | ランク落ち               |
-| `non_symmetric`         | 非対称行列               |
-| `no_convergence`        | 反復計算が収束しない     |
+| `num::Error`            | 原因                             |
+| ----------------------- | -------------------------------- |
+| `non_finite_input`      | 分解する行列にNaNまたはInfを含む |
+| `singular_matrix`       | 特異行列                         |
+| `non_positive_definite` | 非正定値行列                     |
+| `rank_deficient`        | ランク落ち                       |
+| `non_symmetric`         | 非対称行列                       |
+| `no_convergence`        | 反復計算が収束しない             |
 
 ## 動作環境
 
@@ -149,12 +149,7 @@ int main() {
         return 1;
     }
 
-    const auto solution = num::linalg::lu_solve(*decomposition, b);
-    if (!solution) {
-        std::println(stderr, "error: {}", num::error_message(solution.error()));
-        return 1;
-    }
-    const auto& x = *solution;
+    const auto x = num::linalg::lu_solve(*decomposition, b);
 
     std::println("x = {::.3f}", x);
 }

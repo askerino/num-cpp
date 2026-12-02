@@ -109,16 +109,11 @@ template <std::floating_point T>
     return QrDecomposition<T>{std::move(thin_q), std::move(r)};
 }
 
-/// @return The least-squares solution, or an error if @p rhs contains a non-finite value.
 /// @throws std::invalid_argument If @p rhs has an incompatible size.
 template <std::floating_point T>
-[[nodiscard]] std::expected<Vector<T>, Error>
-qr_least_squares(const QrDecomposition<T>& decomposition, const Vector<T>& rhs) {
+[[nodiscard]] Vector<T> qr_least_squares(const QrDecomposition<T>& decomposition,
+                                         const Vector<T>& rhs) {
     detail::require_rhs_size(decomposition.q.rows(), rhs);
-    if (!detail::all_finite(rhs)) {
-        return std::unexpected(Error::non_finite_input);
-    }
-
     const Vector<T> projected_rhs = decomposition.q.transpose() * rhs;
     return detail::backward_substitution(decomposition.r, projected_rhs);
 }
