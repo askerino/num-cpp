@@ -20,8 +20,9 @@ namespace num::linalg {
 
 template <std::floating_point T>
 struct QrDecomposition {
+    /// Matrix with orthonormal columns (m x n).
     Matrix<T> q;
-    /// Upper triangular factor. Diagonal entries may be negative.
+    /// Upper triangular factor (n x n). Diagonal entries may be negative.
     Matrix<T> r;
 };
 

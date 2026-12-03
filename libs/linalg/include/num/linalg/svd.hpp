@@ -26,13 +26,13 @@ namespace num::linalg {
 
 template <std::floating_point T>
 struct SvdDecomposition {
-    /// Matrix whose orthonormal columns are the left singular vectors, with the largest-magnitude
-    /// component of each column positive.
+    /// Matrix (m x k) whose orthonormal columns are the left singular vectors, with the
+    /// largest-magnitude component of each column positive, where k = min(m, n).
     Matrix<T> u;
-    /// Singular values sorted in descending order.
+    /// k singular values sorted in descending order.
     Vector<T> s;
-    /// Matrix whose orthonormal columns are the right singular vectors, with each column's sign
-    /// chosen in tandem with @c u.
+    /// Matrix (n x k) whose orthonormal columns are the right singular vectors, with each column's
+    /// sign chosen in tandem with @c u.
     Matrix<T> v;
 };
 
@@ -185,6 +185,7 @@ void orient_columns(Matrix<T>& u, Matrix<T>& v) {
 
 } // namespace detail::svd
 
+/// @note When a singular value is zero, the corresponding columns of @c u and @c v are not unique.
 /// @return The decomposition, or an error if @p matrix contains a non-finite value or the iteration
 /// does not converge.
 /// @throws std::invalid_argument If @p matrix is empty or @p tolerance is not finite or negative.

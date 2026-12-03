@@ -24,10 +24,13 @@ namespace num::linalg {
 
 template <std::floating_point T>
 struct LuDecomposition {
+    /// Lower triangular factor (n x n) with unit diagonal.
     Matrix<T> lower;
+    /// Upper triangular factor (n x n).
     Matrix<T> upper;
     /// Row `i` of `PA` is row `permutation[i]` of `A`.
     std::vector<std::size_t> permutation;
+    /// Number of row swaps made during partial pivoting.
     std::size_t row_swaps{};
 };
 
