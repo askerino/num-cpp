@@ -20,6 +20,7 @@ namespace num::linalg {
 
 template <std::floating_point T>
 struct CholeskyDecomposition {
+    /// Lower triangular factor (n x n) with positive diagonal.
     Matrix<T> lower;
 };
 
