@@ -16,6 +16,7 @@ option(NUM_BUILD_DOCS "Build API documentation with Doxygen" OFF)
 
 add_subdirectory(libs/core)
 add_subdirectory(libs/linalg)
+add_subdirectory(libs/stats)
 
 add_library(num_project_options INTERFACE)
 target_compile_options(num_project_options INTERFACE

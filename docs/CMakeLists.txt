@@ -12,6 +12,7 @@ FetchContent_GetProperties(doxygen-awesome-css SOURCE_DIR NUM_DOXYGEN_AWESOME_CS
 set(NUM_INCLUDE_DIRS
         "${PROJECT_SOURCE_DIR}/libs/core/include"
         "${PROJECT_SOURCE_DIR}/libs/linalg/include"
+        "${PROJECT_SOURCE_DIR}/libs/stats/include"
 )
 
 set(DOXYGEN_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/docs")

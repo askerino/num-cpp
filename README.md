@@ -6,16 +6,16 @@ C++と数値計算の基礎を学ぶために作っています。実際の開�
 
 ## 主な機能
 
-基本データ構造は `num`、線形代数アルゴリズムは `num::linalg` 名前空間にあります。
+### 基本データ構造
 
-### ベクトル（`num/core/vector.hpp`）
+#### ベクトル（`num/core/vector.hpp`）
 
 - ベクトル、ゼロベクトルの生成
 - 基本演算（加減算、符号反転、スカラー乗除算）
 - ベクトル演算（内積）
 - L1ノルム、L2ノルム、無限大ノルム
 
-### 行列（`num/core/matrix.hpp`）
+#### 行列（`num/core/matrix.hpp`）
 
 - 行列、ゼロ行列、単位行列、対角行列の生成（row-major）
 - 基本演算（加減算、符号反転、スカラー乗除算）
@@ -23,29 +23,38 @@ C++と数値計算の基礎を学ぶために作っています。実際の開�
 - 対称性の判定
 - 誘導L1ノルム、誘導無限大ノルム、フロベニウスノルム
 
-### LU分解（`num/linalg/lu.hpp`）
+### 線形代数
+
+#### LU分解（`num/linalg/lu.hpp`）
 
 - Doolittle法による部分ピボット選択付きLU分解（`PA = LU`）
 - LU分解を用いた連立一次方程式の求解、行列式、逆行列の計算
 
-### コレスキー分解（`num/linalg/cholesky.hpp`）
+#### コレスキー分解（`num/linalg/cholesky.hpp`）
 
 - コレスキー分解（`A = LLᵀ`）
 - コレスキー分解を用いた連立一次方程式の求解、行列式、逆行列の計算
 
-### QR分解（`num/linalg/qr.hpp`）
+#### QR分解（`num/linalg/qr.hpp`）
 
 - ハウスホルダー変換によるQR分解（`A = QR`）
 - QR分解を用いた最小二乗解の計算
 
-### 固有値分解（`num/linalg/eigen.hpp`）
+#### 固有値分解（`num/linalg/eigen.hpp`）
 
 - 巡回ヤコビ法による固有値分解（`A = VΛVᵀ`）
 
-### 特異値分解（`num/linalg/svd.hpp`）
+#### 特異値分解（`num/linalg/svd.hpp`）
 
 - 片側ヤコビ法による特異値分解（`A = UΣVᵀ`）
 - 特異値分解を用いた最小二乗解、擬似逆行列、ランク、条件数の計算
+
+### 統計
+
+#### 記述統計（`num/stats/descriptive.hpp`）
+
+- 算術平均
+- 標本分散、標本標準偏差（分母は `n - 1`）
 
 ## 制約事項
 
@@ -106,6 +115,7 @@ C++と数値計算の基礎を学ぶために作っています。実際の開�
 | :------------ | :----------------------------------------------------- | :---------- |
 | `num::core`   | ベクトル、行列、エラー処理                             | なし        |
 | `num::linalg` | LU分解、コレスキー分解、QR分解、固有値分解、特異値分解 | `num::core` |
+| `num::stats`  | 算術平均、標本分散、標本標準偏差                       | `num::core` |
 
 以下はLU分解による連立一次方程式の求解例です。
 
@@ -183,12 +193,16 @@ x = [2.600, 1.800, -1.000]
 │   ├── core/
 │   │   ├── include/num/core/
 │   │   └── CMakeLists.txt
-│   └── linalg/
-│       ├── include/num/linalg/
+│   ├── linalg/
+│   │   ├── include/num/linalg/
+│   │   └── CMakeLists.txt
+│   └── stats/
+│       ├── include/num/stats/
 │       └── CMakeLists.txt
 ├── tests/
 │   ├── core/
 │   ├── linalg/
+│   ├── stats/
 │   ├── support/
 │   └── CMakeLists.txt
 └── CMakeLists.txt
