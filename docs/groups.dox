@@ -1,3 +1,5 @@
 /// @defgroup core Core
 
 /// @defgroup linalg Linear algebra
+
+/// @defgroup stats Statistics

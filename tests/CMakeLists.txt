@@ -43,11 +43,16 @@ num_add_test(num_linalg_tests linalg
         linalg/test_svd.cpp
 )
 
+num_add_test(num_stats_tests stats
+        stats/test_descriptive.cpp
+)
+
 if (NUM_ENABLE_COVERAGE)
     set(NUM_TEST_EXECUTABLES "")
     set(NUM_TEST_TARGETS
             num_core_tests
             num_linalg_tests
+            num_stats_tests
     )
     foreach (target IN LISTS NUM_TEST_TARGETS)
         list(APPEND NUM_TEST_EXECUTABLES "$<TARGET_FILE:${target}>")
