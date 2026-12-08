@@ -165,10 +165,11 @@ x = [2.600, 1.800, -1.000]
 
 詳しいサンプルコードは [`examples/solve_linear_system.cpp`][example] を参照してください。
 
-最小二乗の例は [`examples/least_squares.cpp`][least-squares-example] を参照してください。
+最小二乗の例は [`examples/least_squares.cpp`][least-squares-example]、主成分分析の例は [`examples/pca.cpp`][pca-example] を参照してください。
 
 [example]: https://github.com/askerino/num-cpp/blob/main/examples/solve_linear_system.cpp
 [least-squares-example]: https://github.com/askerino/num-cpp/blob/main/examples/least_squares.cpp
+[pca-example]: https://github.com/askerino/num-cpp/blob/main/examples/pca.cpp
 
 ## APIドキュメント
 
@@ -188,6 +189,7 @@ x = [2.600, 1.800, -1.000]
 ├── examples/
 │   ├── CMakeLists.txt
 │   ├── least_squares.cpp
+│   ├── pca.cpp
 │   └── solve_linear_system.cpp
 ├── libs/
 │   ├── core/

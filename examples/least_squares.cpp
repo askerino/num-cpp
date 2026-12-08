@@ -7,7 +7,6 @@
 #include <cstdio>
 #include <print>
 
-// NOLINTNEXTLINE(bugprone-exception-escape)
 int main() {
     const num::Matrix<double> a{
         {1.0, 0.0},
