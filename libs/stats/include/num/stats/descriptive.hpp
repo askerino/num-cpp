@@ -1,11 +1,13 @@
 #pragma once
 
+#include "num/core/error.hpp"
 #include "num/core/vector.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <concepts>
 #include <cstddef>
+#include <expected>
 #include <limits>
 #include <stdexcept>
 
@@ -110,6 +112,58 @@ template <std::floating_point T>
 [[nodiscard]] T median(const Vector<T>& observations) {
     constexpr T median_probability = T{0.5};
     return quantile(observations, median_probability);
+}
+
+/// @note Observations are paired by index.
+/// NaN and infinity follow floating-point arithmetic.
+/// Shifted values and intermediate sums can overflow.
+/// @return The sample covariance with denominator n - 1.
+/// @throws std::invalid_argument If the inputs differ in size or contain fewer than two pairs.
+template <std::floating_point T>
+[[nodiscard]] T covariance(const Vector<T>& x, const Vector<T>& y) {
+    const auto n = x.size();
+    if (n != y.size() || n < 2) {
+        throw std::invalid_argument("covariance requires equal sizes and at least two pairs");
+    }
+
+    // As in variance(), shifting preserves small deviations at large offsets.
+    const T shift_x = x[0];
+    const T shift_y = y[0];
+    T shifted_sum_x = 0;
+    T shifted_sum_y = 0;
+    for (std::size_t i = 0; i < n; ++i) {
+        shifted_sum_x += x[i] - shift_x;
+        shifted_sum_y += y[i] - shift_y;
+    }
+    const T shifted_mean_x = shifted_sum_x / static_cast<T>(n);
+    const T shifted_mean_y = shifted_sum_y / static_cast<T>(n);
+
+    T deviation_product_sum = 0;
+    for (std::size_t i = 0; i < n; ++i) {
+        const T deviation_x = (x[i] - shift_x) - shifted_mean_x;
+        const T deviation_y = (y[i] - shift_y) - shifted_mean_y;
+        deviation_product_sum += deviation_x * deviation_y;
+    }
+    return deviation_product_sum / static_cast<T>(n - 1);
+}
+
+/// @note Inherits the floating-point behavior and overflow limits of covariance() and variance().
+/// Finite results are clamped to [-1, 1] to correct roundoff.
+/// @return Pearson's correlation coefficient, the sample covariance divided by
+/// the product of the sample standard deviations, or Error::zero_variance if
+/// either computed sample variance is exactly zero.
+/// @throws std::invalid_argument If the inputs differ in size or contain fewer than two pairs.
+template <std::floating_point T>
+[[nodiscard]] std::expected<T, Error> correlation(const Vector<T>& x, const Vector<T>& y) {
+    const T sample_covariance = covariance(x, y);
+    const T variance_x = variance(x);
+    const T variance_y = variance(y);
+    if (variance_x == T{0} || variance_y == T{0}) {
+        return std::unexpected(Error::zero_variance);
+    }
+
+    const T r = sample_covariance / (std::sqrt(variance_x) * std::sqrt(variance_y));
+    return std::isfinite(r) ? std::clamp(r, T{-1}, T{1}) : r;
 }
 
 /// @}
