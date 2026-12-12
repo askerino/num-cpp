@@ -15,6 +15,7 @@ enum class Error : std::uint8_t {
     rank_deficient,
     non_symmetric,
     no_convergence,
+    zero_variance,
 };
 
 [[nodiscard]] constexpr std::string_view error_message(Error error) noexcept {
@@ -31,6 +32,8 @@ enum class Error : std::uint8_t {
         return "matrix is not symmetric";
     case Error::no_convergence:
         return "iteration did not converge";
+    case Error::zero_variance:
+        return "sample variance is zero";
     }
     return "unknown error";
 }
