@@ -45,6 +45,7 @@ num_add_test(num_linalg_tests linalg
 
 num_add_test(num_stats_tests stats
         stats/test_descriptive.cpp
+        stats/test_normal.cpp
 )
 
 if (NUM_ENABLE_COVERAGE)
