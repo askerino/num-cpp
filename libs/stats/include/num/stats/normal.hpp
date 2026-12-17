@@ -27,8 +27,6 @@ void require_valid_normal_parameters(T mean, T standard_deviation) {
 /// @ingroup stats
 /// @{
 
-/// @note NaN propagates and the density at either infinity is zero.
-/// Extreme finite inputs can overflow during standardization or underflow in the exponential.
 /// @return The normal probability density at @p x. The default is the standard normal.
 /// @throws std::invalid_argument If the mean is non-finite or the standard deviation
 /// is non-finite or non-positive.
@@ -41,8 +39,6 @@ template <std::floating_point T>
     return standard_density / standard_deviation;
 }
 
-/// @note NaN propagates. The cumulative probability is zero at negative infinity and
-/// one at positive infinity. Extreme finite inputs can overflow during standardization.
 /// @return The normal cumulative probability at @p x. The default is the standard normal.
 /// @throws std::invalid_argument If the mean is non-finite or the standard deviation
 /// is non-finite or non-positive.
