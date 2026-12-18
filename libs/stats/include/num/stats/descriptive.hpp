@@ -17,7 +17,6 @@ namespace num::stats {
 /// @ingroup stats
 /// @{
 
-/// @note NaN and infinity follow floating-point arithmetic. The sum can overflow.
 /// @return The arithmetic mean of the observations.
 /// @throws std::invalid_argument If there are no observations.
 template <std::floating_point T>
@@ -34,8 +33,6 @@ template <std::floating_point T>
     return sum / static_cast<T>(n);
 }
 
-/// @note NaN and infinity follow floating-point arithmetic. Shifted values and
-/// intermediate sums can overflow.
 /// @return The sample variance with denominator n - 1.
 /// @throws std::invalid_argument If there are fewer than two observations.
 template <std::floating_point T>
@@ -62,9 +59,7 @@ template <std::floating_point T>
     return squared_deviation_sum / static_cast<T>(n - 1);
 }
 
-/// @note Inherits the floating-point behavior and overflow limits of variance().
-/// @return The sample standard deviation, the square root of the sample variance
-/// with denominator n - 1.
+/// @return The square root of the sample variance computed by variance().
 /// @throws std::invalid_argument If there are fewer than two observations.
 template <std::floating_point T>
 [[nodiscard]] T standard_deviation(const Vector<T>& observations) {
@@ -114,10 +109,7 @@ template <std::floating_point T>
     return quantile(observations, median_probability);
 }
 
-/// @note Observations are paired by index.
-/// NaN and infinity follow floating-point arithmetic.
-/// Shifted values and intermediate sums can overflow.
-/// @return The sample covariance with denominator n - 1.
+/// @return The sample covariance of observations paired by index, with denominator n - 1.
 /// @throws std::invalid_argument If the inputs differ in size or contain fewer than two pairs.
 template <std::floating_point T>
 [[nodiscard]] T covariance(const Vector<T>& x, const Vector<T>& y) {
@@ -147,8 +139,7 @@ template <std::floating_point T>
     return deviation_product_sum / static_cast<T>(n - 1);
 }
 
-/// @note Inherits the floating-point behavior and overflow limits of covariance() and variance().
-/// Finite results are clamped to [-1, 1] to correct roundoff.
+/// @note Finite results are clamped to [-1, 1] to correct roundoff.
 /// @return Pearson's correlation coefficient, the sample covariance divided by
 /// the product of the sample standard deviations, or Error::zero_variance if
 /// either computed sample variance is exactly zero.
