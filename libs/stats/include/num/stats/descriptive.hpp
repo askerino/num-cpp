@@ -2,6 +2,7 @@
 
 #include "num/core/error.hpp"
 #include "num/core/vector.hpp"
+#include "num/stats/detail/validation.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -73,9 +74,7 @@ template <std::floating_point T>
 /// or the probability is outside the finite interval [0, 1].
 template <std::floating_point T>
 [[nodiscard]] T quantile(const Vector<T>& observations, T probability) {
-    if (!std::isfinite(probability) || probability < T{0} || probability > T{1}) {
-        throw std::invalid_argument("quantile requires a finite probability in [0, 1]");
-    }
+    detail::require_valid_probability(probability);
     if (observations.empty()) {
         throw std::invalid_argument("quantile requires at least one observation");
     }
