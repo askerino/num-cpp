@@ -15,7 +15,7 @@ namespace num::stats {
 namespace detail::normal {
 
 template <std::floating_point T>
-void require_valid_normal_parameters(T mean, T standard_deviation) {
+void require_valid_parameters(T mean, T standard_deviation) {
     if (!std::isfinite(mean)) {
         throw std::invalid_argument(std::format("mean must be finite: got {}", mean));
     }
@@ -36,7 +36,7 @@ void require_valid_normal_parameters(T mean, T standard_deviation) {
 /// is non-finite or non-positive.
 template <std::floating_point T>
 [[nodiscard]] T normal_pdf(T x, T mean = T{0}, T standard_deviation = T{1}) {
-    detail::normal::require_valid_normal_parameters(mean, standard_deviation);
+    detail::normal::require_valid_parameters(mean, standard_deviation);
 
     const T z = (x - mean) / standard_deviation;
     const T standard_density = std::exp(-(z * z) / T{2}) / std::sqrt(T{2} * std::numbers::pi_v<T>);
@@ -48,7 +48,7 @@ template <std::floating_point T>
 /// is non-finite or non-positive.
 template <std::floating_point T>
 [[nodiscard]] T normal_cdf(T x, T mean = T{0}, T standard_deviation = T{1}) {
-    detail::normal::require_valid_normal_parameters(mean, standard_deviation);
+    detail::normal::require_valid_parameters(mean, standard_deviation);
 
     const T z = (x - mean) / standard_deviation;
     return std::erfc(-z / std::numbers::sqrt2_v<T>) / T{2};
@@ -61,7 +61,7 @@ template <std::floating_point T>
 /// the mean is non-finite, or the standard deviation is non-finite or non-positive.
 template <std::floating_point T>
 [[nodiscard]] T normal_quantile(T probability, T mean = T{0}, T standard_deviation = T{1}) {
-    detail::normal::require_valid_normal_parameters(mean, standard_deviation);
+    detail::normal::require_valid_parameters(mean, standard_deviation);
     detail::require_valid_probability(probability);
 
     constexpr T probability_at_median = T{1} / T{2};
