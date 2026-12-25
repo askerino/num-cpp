@@ -36,7 +36,7 @@ CheckOptions:
   readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
 
   readability-identifier-length.IgnoredVariableNames: "^[a-z]$"
-  readability-identifier-length.IgnoredParameterNames: "^[a-z]$"
+  readability-identifier-length.IgnoredParameterNames: "^([a-z]|mu)$"
   readability-identifier-length.IgnoredLoopCounterNames: "^[a-z]$"
 
   readability-function-cognitive-complexity.Threshold: 30

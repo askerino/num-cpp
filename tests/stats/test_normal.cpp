@@ -19,19 +19,19 @@ TEST(NormalPdf, HandlesNonFiniteObservations) {
     EXPECT_EQ(num::stats::normal_pdf(inf), 0.0);
 }
 
-TEST(NormalPdf, ThrowsOnNonPositiveStandardDeviation) {
+TEST(NormalPdf, ThrowsOnNonPositiveSigma) {
     EXPECT_THROW(static_cast<void>(num::stats::normal_pdf(0.0, 0.0, -1.0)), std::invalid_argument);
     EXPECT_THROW(static_cast<void>(num::stats::normal_pdf(0.0, 0.0, 0.0)), std::invalid_argument);
 }
 
-TEST(NormalPdf, ThrowsOnNonFiniteMean) {
+TEST(NormalPdf, ThrowsOnNonFiniteMu) {
     const double nan = std::numeric_limits<double>::quiet_NaN();
     const double inf = std::numeric_limits<double>::infinity();
     EXPECT_THROW(static_cast<void>(num::stats::normal_pdf(0.0, nan)), std::invalid_argument);
     EXPECT_THROW(static_cast<void>(num::stats::normal_pdf(0.0, inf)), std::invalid_argument);
 }
 
-TEST(NormalPdf, ThrowsOnNonFiniteStandardDeviation) {
+TEST(NormalPdf, ThrowsOnNonFiniteSigma) {
     const double nan = std::numeric_limits<double>::quiet_NaN();
     const double inf = std::numeric_limits<double>::infinity();
     EXPECT_THROW(static_cast<void>(num::stats::normal_pdf(0.0, 0.0, nan)), std::invalid_argument);
@@ -58,19 +58,19 @@ TEST(NormalCdf, HandlesSmallLowerTailProbability) {
     EXPECT_NEAR(num::stats::normal_cdf(-10.0), 7.61985302416047e-24, 1e-36);
 }
 
-TEST(NormalCdf, ThrowsOnNonPositiveStandardDeviation) {
+TEST(NormalCdf, ThrowsOnNonPositiveSigma) {
     EXPECT_THROW(static_cast<void>(num::stats::normal_cdf(0.0, 0.0, -1.0)), std::invalid_argument);
     EXPECT_THROW(static_cast<void>(num::stats::normal_cdf(0.0, 0.0, 0.0)), std::invalid_argument);
 }
 
-TEST(NormalCdf, ThrowsOnNonFiniteMean) {
+TEST(NormalCdf, ThrowsOnNonFiniteMu) {
     const double nan = std::numeric_limits<double>::quiet_NaN();
     const double inf = std::numeric_limits<double>::infinity();
     EXPECT_THROW(static_cast<void>(num::stats::normal_cdf(0.0, nan)), std::invalid_argument);
     EXPECT_THROW(static_cast<void>(num::stats::normal_cdf(0.0, inf)), std::invalid_argument);
 }
 
-TEST(NormalCdf, ThrowsOnNonFiniteStandardDeviation) {
+TEST(NormalCdf, ThrowsOnNonFiniteSigma) {
     const double nan = std::numeric_limits<double>::quiet_NaN();
     const double inf = std::numeric_limits<double>::infinity();
     EXPECT_THROW(static_cast<void>(num::stats::normal_cdf(0.0, 0.0, nan)), std::invalid_argument);
@@ -109,7 +109,7 @@ TEST(NormalQuantile, ThrowsOnOutOfRangeProbability) {
     EXPECT_THROW(static_cast<void>(num::stats::normal_quantile(1.1)), std::invalid_argument);
 }
 
-TEST(NormalQuantile, ThrowsOnNonPositiveStandardDeviation) {
+TEST(NormalQuantile, ThrowsOnNonPositiveSigma) {
     EXPECT_THROW(static_cast<void>(num::stats::normal_quantile(0.5, 0.0, -1.0)),
                  std::invalid_argument);
     EXPECT_THROW(static_cast<void>(num::stats::normal_quantile(0.5, 0.0, 0.0)),
@@ -123,14 +123,14 @@ TEST(NormalQuantile, ThrowsOnNonFiniteProbability) {
     EXPECT_THROW(static_cast<void>(num::stats::normal_quantile(inf)), std::invalid_argument);
 }
 
-TEST(NormalQuantile, ThrowsOnNonFiniteMean) {
+TEST(NormalQuantile, ThrowsOnNonFiniteMu) {
     const double nan = std::numeric_limits<double>::quiet_NaN();
     const double inf = std::numeric_limits<double>::infinity();
     EXPECT_THROW(static_cast<void>(num::stats::normal_quantile(0.5, nan)), std::invalid_argument);
     EXPECT_THROW(static_cast<void>(num::stats::normal_quantile(0.5, inf)), std::invalid_argument);
 }
 
-TEST(NormalQuantile, ThrowsOnNonFiniteStandardDeviation) {
+TEST(NormalQuantile, ThrowsOnNonFiniteSigma) {
     const double nan = std::numeric_limits<double>::quiet_NaN();
     const double inf = std::numeric_limits<double>::infinity();
     EXPECT_THROW(static_cast<void>(num::stats::normal_quantile(0.5, 0.0, nan)),

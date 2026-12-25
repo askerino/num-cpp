@@ -25,7 +25,7 @@ TEST(BinomialPmf, HandlesBoundaryProbabilities) {
     EXPECT_EQ(num::stats::binomial_pmf(2, 3, 1.0), 0.0);
 }
 
-TEST(BinomialPmf, ThrowsOnNegativeTrials) {
+TEST(BinomialPmf, ThrowsOnNegativeN) {
     EXPECT_THROW(static_cast<void>(num::stats::binomial_pmf(0, -1, 0.5)), std::invalid_argument);
 }
 
@@ -65,7 +65,7 @@ TEST(BinomialCdf, HandlesBoundaryProbabilities) {
     EXPECT_EQ(num::stats::binomial_cdf(3, 3, 1.0), 1.0);
 }
 
-TEST(BinomialCdf, ThrowsOnNegativeTrials) {
+TEST(BinomialCdf, ThrowsOnNegativeN) {
     EXPECT_THROW(static_cast<void>(num::stats::binomial_cdf(0, -1, 0.5)), std::invalid_argument);
 }
 
