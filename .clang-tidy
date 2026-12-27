@@ -35,7 +35,7 @@ CheckOptions:
   readability-identifier-naming.GlobalVariableCase: lower_case
   readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
 
-  readability-identifier-length.IgnoredVariableNames: "^[a-z]$"
+  readability-identifier-length.IgnoredVariableNames: "^([a-z]|df)$"
   readability-identifier-length.IgnoredParameterNames: "^([a-z]|mu|df)$"
   readability-identifier-length.IgnoredLoopCounterNames: "^[a-z]$"
 
