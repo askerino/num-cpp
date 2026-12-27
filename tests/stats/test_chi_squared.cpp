@@ -46,3 +46,57 @@ TEST(ChiSquaredPdf, ThrowsOnNonFiniteDegreesOfFreedom) {
 TEST(ChiSquaredPdf, SupportsFloat) {
     EXPECT_FLOAT_EQ(num::stats::chi_squared_pdf(3.0F, 5.0F), 0.15418033F);
 }
+
+TEST(ChiSquaredCdf, ComputesKnownCumulativeProbabilities) {
+    // scipy.stats.chi2.cdf(3.0, 5.0)
+    EXPECT_NEAR(num::stats::chi_squared_cdf(3.0, 5.0), 0.3000141641213724, 1e-15);
+    // scipy.stats.chi2.cdf(8.0, 2.5)
+    EXPECT_NEAR(num::stats::chi_squared_cdf(8.0, 2.5), 0.9698803604630395, 1e-15);
+}
+
+TEST(ChiSquaredCdf, MatchesClosedFormForTwoDegreesOfFreedom) {
+    // For df = 2, the CDF switches from the series to the continued fraction at x = 4.
+    for (const double x : {3.0, 4.0, 5.0}) {
+        EXPECT_NEAR(num::stats::chi_squared_cdf(x, 2.0), 1.0 - std::exp(-x / 2.0), 1e-15);
+    }
+}
+
+TEST(ChiSquaredCdf, ReturnsNaNWhenSeriesDoesNotConverge) {
+    // At x = df, this large df makes the series exceed the iteration limit.
+    const double df = 1e8;
+    EXPECT_TRUE(std::isnan(num::stats::chi_squared_cdf(df, df)));
+}
+
+TEST(ChiSquaredCdf, ReturnsZeroForNonPositiveObservations) {
+    EXPECT_EQ(num::stats::chi_squared_cdf(-1.0, 1.0), 0.0);
+    EXPECT_EQ(num::stats::chi_squared_cdf(0.0, 1.0), 0.0);
+}
+
+TEST(ChiSquaredCdf, HandlesNonFiniteObservations) {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double inf = std::numeric_limits<double>::infinity();
+    EXPECT_TRUE(std::isnan(num::stats::chi_squared_cdf(nan, 2.0)));
+    EXPECT_EQ(num::stats::chi_squared_cdf(-inf, 2.0), 0.0);
+    EXPECT_EQ(num::stats::chi_squared_cdf(inf, 2.0), 1.0);
+}
+
+TEST(ChiSquaredCdf, HandlesSmallLowerTailProbability) {
+    // scipy.stats.chi2.cdf(0.0001, 5.0)
+    EXPECT_NEAR(num::stats::chi_squared_cdf(0.0001, 5.0), 5.319040436531812e-12, 1e-25);
+}
+
+TEST(ChiSquaredCdf, ThrowsOnNonPositiveDegreesOfFreedom) {
+    EXPECT_THROW(static_cast<void>(num::stats::chi_squared_cdf(0.0, -1.0)), std::invalid_argument);
+    EXPECT_THROW(static_cast<void>(num::stats::chi_squared_cdf(0.0, 0.0)), std::invalid_argument);
+}
+
+TEST(ChiSquaredCdf, ThrowsOnNonFiniteDegreesOfFreedom) {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double inf = std::numeric_limits<double>::infinity();
+    EXPECT_THROW(static_cast<void>(num::stats::chi_squared_cdf(1.0, nan)), std::invalid_argument);
+    EXPECT_THROW(static_cast<void>(num::stats::chi_squared_cdf(1.0, inf)), std::invalid_argument);
+}
+
+TEST(ChiSquaredCdf, SupportsFloat) {
+    EXPECT_FLOAT_EQ(num::stats::chi_squared_cdf(8.0F, 2.5F), 0.96988036F);
+}
