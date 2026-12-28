@@ -1,5 +1,6 @@
 #pragma once
 
+#include "num/stats/detail/inverse_cdf.hpp"
 #include "num/stats/detail/validation.hpp"
 
 #include <cmath>
@@ -7,7 +8,6 @@
 #include <format>
 #include <limits>
 #include <numbers>
-#include <numeric>
 #include <stdexcept>
 
 namespace num::stats {
@@ -83,16 +83,7 @@ template <std::floating_point T>
         z_upper *= T{2};
     }
 
-    T z = std::midpoint(z_lower, z_upper);
-    while (z_lower < z && z < z_upper) {
-        if (normal_cdf(z) < p) {
-            z_lower = z;
-        } else {
-            z_upper = z;
-        }
-        z = std::midpoint(z_lower, z_upper);
-    }
-
+    const T z = detail::inverse_cdf(p, z_lower, z_upper, [](T x) { return normal_cdf(x); });
     return mu + (sigma * z);
 }
 

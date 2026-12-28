@@ -1,5 +1,8 @@
 #pragma once
 
+#include "num/stats/detail/inverse_cdf.hpp"
+#include "num/stats/detail/validation.hpp"
+
 #include <cmath>
 #include <concepts>
 #include <format>
@@ -126,6 +129,39 @@ template <std::floating_point T>
         return static_cast<T>(detail::chi_squared::lower_gamma_series(a, z));
     }
     return static_cast<T>(Compute{1} - detail::chi_squared::upper_gamma_fraction(a, z));
+}
+
+/// @return The chi-squared quantile at probability @p p with @p df degrees of freedom.
+/// Returns 0 at 0 and positive infinity at 1.
+/// Returns NaN if the incomplete gamma function fails to converge.
+/// @throws std::invalid_argument If @p p is outside the finite interval [0, 1]
+/// or @p df is non-finite or non-positive.
+template <std::floating_point T>
+[[nodiscard]] T chi_squared_quantile(T p, T df) {
+    detail::chi_squared::require_valid_parameters(df);
+    detail::require_valid_probability(p);
+
+    if (p == T{0}) {
+        return T{0};
+    }
+    if (p == T{1}) {
+        return std::numeric_limits<T>::infinity();
+    }
+
+    const auto cdf = [df](T x) { return chi_squared_cdf(x, df); };
+    // Use the mean df as the initial upper bound.
+    T x_lower = T{0};
+    T x_upper = df;
+    T probability = cdf(x_upper);
+    while (probability < p) {
+        x_lower = x_upper;
+        x_upper *= T{2};
+        probability = cdf(x_upper);
+    }
+    if (std::isnan(probability)) {
+        return probability;
+    }
+    return detail::inverse_cdf(p, x_lower, x_upper, cdf);
 }
 
 /// @}

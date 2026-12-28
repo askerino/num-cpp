@@ -100,3 +100,73 @@ TEST(ChiSquaredCdf, ThrowsOnNonFiniteDegreesOfFreedom) {
 TEST(ChiSquaredCdf, SupportsFloat) {
     EXPECT_FLOAT_EQ(num::stats::chi_squared_cdf(8.0F, 2.5F), 0.96988036F);
 }
+
+TEST(ChiSquaredQuantile, ComputesKnownQuantiles) {
+    // scipy.stats.chi2.ppf(0.95, 5.0)
+    EXPECT_NEAR(num::stats::chi_squared_quantile(0.95, 5.0), 11.070497693516351, 1e-14);
+    // scipy.stats.chi2.ppf(0.5, 2.5)
+    EXPECT_NEAR(num::stats::chi_squared_quantile(0.5, 2.5), 1.8738477677808791, 1e-14);
+}
+
+TEST(ChiSquaredQuantile, MatchesClosedFormForTwoDegreesOfFreedom) {
+    // Invert p = 1 - exp(-x/2).
+    const double p = 0.75;
+    EXPECT_NEAR(num::stats::chi_squared_quantile(p, 2.0), -2.0 * std::log(1.0 - p), 1e-14);
+}
+
+TEST(ChiSquaredQuantile, RecoversProbabilityWithCdf) {
+    for (const double p : {0.1, 0.5, 0.9}) {
+        const double x = num::stats::chi_squared_quantile(p, 1.0);
+        EXPECT_NEAR(num::stats::chi_squared_cdf(x, 1.0), p, 1e-14);
+    }
+}
+
+TEST(ChiSquaredQuantile, ReturnsBoundaryQuantiles) {
+    EXPECT_EQ(num::stats::chi_squared_quantile(0.0, 5.0), 0.0);
+    EXPECT_EQ(num::stats::chi_squared_quantile(1.0, 5.0), std::numeric_limits<double>::infinity());
+}
+
+TEST(ChiSquaredQuantile, ReturnsNaNWhenCdfDoesNotConverge) {
+    EXPECT_TRUE(std::isnan(num::stats::chi_squared_quantile(0.5, 1e8)));
+}
+
+TEST(ChiSquaredQuantile, HandlesSmallLowerTailProbability) {
+    // scipy.stats.chi2.ppf(0.005, 5.0)
+    EXPECT_NEAR(num::stats::chi_squared_quantile(0.005, 5.0), 0.41174190383249887, 1e-14);
+}
+
+TEST(ChiSquaredQuantile, ThrowsOnOutOfRangeProbability) {
+    EXPECT_THROW(static_cast<void>(num::stats::chi_squared_quantile(-0.1, 5.0)),
+                 std::invalid_argument);
+    EXPECT_THROW(static_cast<void>(num::stats::chi_squared_quantile(1.1, 5.0)),
+                 std::invalid_argument);
+}
+
+TEST(ChiSquaredQuantile, ThrowsOnNonPositiveDegreesOfFreedom) {
+    EXPECT_THROW(static_cast<void>(num::stats::chi_squared_quantile(0.5, -1.0)),
+                 std::invalid_argument);
+    EXPECT_THROW(static_cast<void>(num::stats::chi_squared_quantile(0.0, 0.0)),
+                 std::invalid_argument);
+}
+
+TEST(ChiSquaredQuantile, ThrowsOnNonFiniteProbability) {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double inf = std::numeric_limits<double>::infinity();
+    EXPECT_THROW(static_cast<void>(num::stats::chi_squared_quantile(nan, 5.0)),
+                 std::invalid_argument);
+    EXPECT_THROW(static_cast<void>(num::stats::chi_squared_quantile(inf, 5.0)),
+                 std::invalid_argument);
+}
+
+TEST(ChiSquaredQuantile, ThrowsOnNonFiniteDegreesOfFreedom) {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double inf = std::numeric_limits<double>::infinity();
+    EXPECT_THROW(static_cast<void>(num::stats::chi_squared_quantile(0.5, nan)),
+                 std::invalid_argument);
+    EXPECT_THROW(static_cast<void>(num::stats::chi_squared_quantile(0.5, inf)),
+                 std::invalid_argument);
+}
+
+TEST(ChiSquaredQuantile, SupportsFloat) {
+    EXPECT_FLOAT_EQ(num::stats::chi_squared_quantile(0.95F, 5.0F), 11.070498F);
+}
