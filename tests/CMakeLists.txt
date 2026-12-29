@@ -49,6 +49,7 @@ num_add_test(num_stats_tests stats
         stats/test_binomial.cpp
         stats/test_poisson.cpp
         stats/test_chi_squared.cpp
+        stats/test_student_t.cpp
 )
 
 if (NUM_ENABLE_COVERAGE)
