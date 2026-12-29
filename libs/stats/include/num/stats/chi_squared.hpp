@@ -5,21 +5,12 @@
 
 #include <cmath>
 #include <concepts>
-#include <format>
 #include <limits>
-#include <stdexcept>
 #include <type_traits>
 
 namespace num::stats {
 
 namespace detail::chi_squared {
-
-template <std::floating_point T>
-void require_valid_parameters(T df) {
-    if (!std::isfinite(df) || df <= T{0}) {
-        throw std::invalid_argument(std::format("df must be finite and positive: got {}", df));
-    }
-}
 
 constexpr int max_iterations = 1000;
 
@@ -85,7 +76,7 @@ T upper_gamma_fraction(T a, T z) {
 /// @throws std::invalid_argument If @p df is non-finite or non-positive.
 template <std::floating_point T>
 [[nodiscard]] T chi_squared_pdf(T x, T df) {
-    detail::chi_squared::require_valid_parameters(df);
+    detail::require_valid_degrees_of_freedom(df);
 
     if (x < T{0} || std::isinf(x)) {
         return T{0};
@@ -110,7 +101,7 @@ template <std::floating_point T>
 /// @throws std::invalid_argument If @p df is non-finite or non-positive.
 template <std::floating_point T>
 [[nodiscard]] T chi_squared_cdf(T x, T df) {
-    detail::chi_squared::require_valid_parameters(df);
+    detail::require_valid_degrees_of_freedom(df);
 
     if (x <= T{0}) {
         return T{0};
@@ -138,7 +129,7 @@ template <std::floating_point T>
 /// or @p df is non-finite or non-positive.
 template <std::floating_point T>
 [[nodiscard]] T chi_squared_quantile(T p, T df) {
-    detail::chi_squared::require_valid_parameters(df);
+    detail::require_valid_degrees_of_freedom(df);
     detail::require_valid_probability(p);
 
     if (p == T{0}) {
