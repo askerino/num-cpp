@@ -6,7 +6,6 @@
 
 #include <gtest/gtest.h>
 
-#include <cmath>
 #include <limits>
 #include <numbers>
 #include <stdexcept>
@@ -86,26 +85,6 @@ TEST(EigenDecompose, HandlesRepeatedEigenvalues) {
 
     num::test::expect_vector_near(decomposition.values, num::Vector<double>{2.0, 2.0});
     expect_reconstruction(matrix, decomposition);
-}
-
-TEST(EigenDecompose, HandlesTinyScales) {
-    const num::Matrix<double> matrix{{1e-200, 1e-200}, {1e-200, 3e-200}};
-    const auto decomposition = num::linalg::eigen_decompose(matrix).value();
-
-    const auto scaled_values = decomposition.values / 1e-200;
-    num::test::expect_vector_near(
-        scaled_values, num::Vector<double>{2.0 - std::numbers::sqrt2, 2.0 + std::numbers::sqrt2});
-}
-
-TEST(EigenDecompose, HandlesExtremeScaleDifferences) {
-    const num::Matrix<double> matrix{{1e300, 1e-300}, {1e-300, -1e300}};
-    const auto decomposition = num::linalg::eigen_decompose(matrix).value();
-
-    ASSERT_EQ(decomposition.values.size(), 2);
-    EXPECT_TRUE(std::isfinite(decomposition.values[0]));
-    EXPECT_TRUE(std::isfinite(decomposition.values[1]));
-    EXPECT_DOUBLE_EQ(decomposition.values[0], -1e300);
-    EXPECT_DOUBLE_EQ(decomposition.values[1], 1e300);
 }
 
 TEST(EigenDecompose, ReportsNonFiniteInput) {

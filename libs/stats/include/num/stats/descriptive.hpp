@@ -117,7 +117,6 @@ template <std::floating_point T>
         throw std::invalid_argument("covariance requires equal sizes and at least two pairs");
     }
 
-    // As in variance(), shifting preserves small deviations at large offsets.
     const T shift_x = x[0];
     const T shift_y = y[0];
     T shifted_sum_x = 0;

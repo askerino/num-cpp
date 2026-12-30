@@ -28,7 +28,6 @@ struct QrDecomposition {
 
 namespace detail::qr {
 
-// Assumes r_kk is already sign-adjusted to avoid cancellation.
 template <std::floating_point T>
 [[nodiscard]] Vector<T> householder_vector(const Matrix<T>& a, std::size_t k, T r_kk) {
     Vector<T> v(a.rows());

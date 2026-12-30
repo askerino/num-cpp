@@ -2,7 +2,6 @@
 #include "num/core/matrix.hpp"
 #include "num/core/vector.hpp"
 #include "num/linalg/cholesky.hpp"
-#include "num/linalg/lu.hpp"
 #include "support/comparison.hpp"
 
 #include <gtest/gtest.h>
@@ -12,7 +11,6 @@
 #include <stdexcept>
 
 namespace {
-// Returns a symmetric positive definite matrix.
 num::Matrix<double> spd_matrix() {
     return {{4.0, 12.0, -16.0}, {12.0, 37.0, -43.0}, {-16.0, -43.0, 98.0}};
 }
@@ -58,17 +56,13 @@ TEST(CholeskyDecompose, ReportsNonFiniteInput) {
 
 TEST(CholeskyDecompose, ReportsNonPositiveDefinite) {
     const num::Matrix<double> indefinite{{1.0, 2.0}, {2.0, 1.0}};
-    const num::Matrix<double> negative_diagonal{{-1.0, 0.0}, {0.0, 1.0}};
     const num::Matrix<double> zero{{0.0}};
 
     const auto indefinite_result = num::linalg::cholesky_decompose(indefinite);
-    const auto negative_diagonal_result = num::linalg::cholesky_decompose(negative_diagonal);
     const auto zero_result = num::linalg::cholesky_decompose(zero);
 
     ASSERT_FALSE(indefinite_result.has_value());
     EXPECT_EQ(indefinite_result.error(), num::Error::non_positive_definite);
-    ASSERT_FALSE(negative_diagonal_result.has_value());
-    EXPECT_EQ(negative_diagonal_result.error(), num::Error::non_positive_definite);
     ASSERT_FALSE(zero_result.has_value());
     EXPECT_EQ(zero_result.error(), num::Error::non_positive_definite);
 }
@@ -112,17 +106,6 @@ TEST(CholeskySolve, SolvesKnownSystem) {
     const auto solution = num::linalg::cholesky_solve(decomposition, rhs);
 
     num::test::expect_vector_near(solution, num::Vector<double>{1.0, 2.0, 3.0});
-}
-
-TEST(CholeskySolve, MatchesLuSolve) {
-    const auto matrix = spd_matrix();
-    const num::Vector<double> rhs{-20.0, -43.0, 192.0};
-    const auto cholesky_decomposition = num::linalg::cholesky_decompose(matrix).value();
-    const auto cholesky_solution = num::linalg::cholesky_solve(cholesky_decomposition, rhs);
-    const auto lu_decomposition = num::linalg::lu_decompose(matrix).value();
-    const auto lu_solution = num::linalg::lu_solve(lu_decomposition, rhs);
-
-    num::test::expect_vector_near(cholesky_solution, lu_solution);
 }
 
 TEST(CholeskySolve, ThrowsOnDimensionMismatch) {

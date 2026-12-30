@@ -79,14 +79,14 @@ TEST(NormalCdf, ThrowsOnNonFiniteSigma) {
 
 TEST(NormalCdf, SupportsFloat) { EXPECT_FLOAT_EQ(num::stats::normal_cdf(0.0F), 0.5F); }
 
-TEST(NormalQuantile, ComputesKnownStandardNormalQuantile) {
-    // scipy.stats.norm.ppf(0.975)
-    EXPECT_NEAR(num::stats::normal_quantile(0.975), 1.959963984540054, 1e-14);
-}
-
-TEST(NormalQuantile, ComputesKnownQuantileWithMeanAndStandardDeviation) {
+TEST(NormalQuantile, ComputesKnownQuantile) {
     // scipy.stats.norm.ppf(0.975, loc=3.0, scale=2.0)
     EXPECT_NEAR(num::stats::normal_quantile(0.975, 3.0, 2.0), 6.919927969080108, 1e-14);
+}
+
+TEST(NormalQuantile, ComputesKnownStandardNormalQuantile) {
+    // scipy.stats.norm.ppf(0.005)
+    EXPECT_NEAR(num::stats::normal_quantile(0.005), -2.575829303548901, 1e-14);
 }
 
 TEST(NormalQuantile, ReturnsMeanAtMedianProbability) {
@@ -97,11 +97,6 @@ TEST(NormalQuantile, ReturnsInfinitiesAtBoundaryProbabilities) {
     const double inf = std::numeric_limits<double>::infinity();
     EXPECT_EQ(num::stats::normal_quantile(0.0), -inf);
     EXPECT_EQ(num::stats::normal_quantile(1.0), inf);
-}
-
-TEST(NormalQuantile, HandlesSmallLowerTailProbability) {
-    // scipy.stats.norm.ppf(0.005)
-    EXPECT_NEAR(num::stats::normal_quantile(0.005), -2.575829303548901, 1e-14);
 }
 
 TEST(NormalQuantile, ThrowsOnOutOfRangeProbability) {
