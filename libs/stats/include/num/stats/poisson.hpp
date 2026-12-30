@@ -50,7 +50,6 @@ template <std::floating_point T>
     return static_cast<T>(detail::poisson::probability_mass(k, static_cast<Compute>(lambda)));
 }
 
-/// @note For positive @p lambda and non-negative @p k, the sum uses k + 1 terms.
 /// @return The probability of at most @p k events for mean event count @p lambda.
 /// Returns 0 for negative @p k.
 /// @throws std::invalid_argument If @p lambda is negative or non-finite.

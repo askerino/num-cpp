@@ -116,7 +116,7 @@ void fill_orthonormal_columns(Matrix<T>& u) {
             Vector<T> candidate(m);
             candidate[basis_index] = T{1};
             for (std::size_t k = 0; k < n; ++k) {
-                if (k == j || !has_direction[k]) {
+                if (!has_direction[k]) {
                     continue;
                 }
                 const Vector<T> existing_column = u.column(k);
