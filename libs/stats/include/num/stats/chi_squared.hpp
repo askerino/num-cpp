@@ -1,18 +1,18 @@
 #pragma once
 
 #include "num/stats/detail/inverse_cdf.hpp"
+#include "num/stats/detail/modified_lentz.hpp"
 #include "num/stats/detail/validation.hpp"
 
 #include <cmath>
 #include <concepts>
 #include <limits>
 #include <type_traits>
+#include <utility>
 
 namespace num::stats {
 
 namespace detail::chi_squared {
-
-constexpr int max_iterations = 1000;
 
 template <std::floating_point T>
 T gamma_factor(T a, T z) {
@@ -23,6 +23,7 @@ T gamma_factor(T a, T z) {
 // P(a, z) = gamma_factor(a, z) * (1/a + z/(a*(a+1)) + z^2/(a*(a+1)*(a+2)) + ...).
 template <std::floating_point T>
 T lower_gamma_series(T a, T z) {
+    constexpr int max_iterations = 1000;
     T term = T{1} / a;
     T sum = term;
     for (int k = 1; k <= max_iterations; ++k) {
@@ -35,33 +36,18 @@ T lower_gamma_series(T a, T z) {
     return std::numeric_limits<T>::quiet_NaN();
 }
 
-template <std::floating_point T>
-T clamp_denominator(T denominator) {
-    constexpr T tiny = std::numeric_limits<T>::min() / std::numeric_limits<T>::epsilon();
-    return std::abs(denominator) < tiny ? std::copysign(tiny, denominator) : denominator;
-}
-
 // Continued fraction for the regularized upper incomplete gamma function Q(a, z).
 // Q(a, z) = gamma_factor(a, z) / (b_0 + a_1/(b_1 + a_2/(b_2 + ...))).
 // a_k = k * (a - k), b_k = z - a + 1 + 2 * k.
 template <std::floating_point T>
 T upper_gamma_fraction(T a, T z) {
-    T b = z - a + T{1};
-    T c = b;
-    T d = T{0};
-    T fraction = T{1} / b;
-    for (int k = 1; k <= max_iterations; ++k) {
-        const T numerator = static_cast<T>(k) * (a - static_cast<T>(k));
+    const T b_0 = z - a + T{1};
+    const auto coefficients = [a, b = b_0](int k) mutable {
+        const auto index = static_cast<T>(k);
         b += T{2};
-        c = clamp_denominator(b + (numerator / c));
-        d = T{1} / clamp_denominator(b + (numerator * d));
-        const T delta = c * d;
-        fraction /= delta;
-        if (std::abs(delta - T{1}) <= std::numeric_limits<T>::epsilon()) {
-            return gamma_factor(a, z) * fraction;
-        }
-    }
-    return std::numeric_limits<T>::quiet_NaN();
+        return std::pair{index * (a - index), b};
+    };
+    return gamma_factor(a, z) * reciprocal_continued_fraction(b_0, coefficients);
 }
 
 } // namespace detail::chi_squared
