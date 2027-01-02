@@ -61,14 +61,13 @@ template <std::floating_point T>
     detail::normal::require_valid_parameters(mu, sigma);
     detail::require_valid_probability(p);
 
-    constexpr T probability_at_median = T{1} / T{2};
     if (p == T{0}) {
         return -std::numeric_limits<T>::infinity();
     }
     if (p == T{1}) {
         return std::numeric_limits<T>::infinity();
     }
-    if (p == probability_at_median) {
+    if (p == T{1} / T{2}) {
         return mu;
     }
 
